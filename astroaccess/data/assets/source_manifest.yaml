@@ -196,7 +196,7 @@ approved_assets:
 - id: nasa-catalog-saturn
   title: Saturn
   source_url: https://images.nasa.gov/search?q=Color%20Between%20Moons
-  page_url: NASA Images search: Color Between Moons
+  page_url: "NASA Images search: Color Between Moons"
   local_filename: nasa-catalog-saturn.jpg
   license: NASA media source; use subject to NASA image/media guidelines.
   attribution: NASA
@@ -226,7 +226,7 @@ approved_assets:
 - id: nasa-catalog-asteroid
   title: Asteroid
   source_url: https://images.nasa.gov/search?q=Bennu%20Northern%20Hemisphere%20Close%20Up
-  page_url: NASA Images search: Bennu Northern Hemisphere Close Up
+  page_url: "NASA Images search: Bennu Northern Hemisphere Close Up"
   local_filename: nasa-catalog-asteroid.jpg
   license: NASA media source; use subject to NASA image/media guidelines.
   attribution: NASA
@@ -336,7 +336,7 @@ approved_assets:
 - id: nasa-catalog-spacecraft
   title: Spacecraft
   source_url: https://images.nasa.gov/search?q=Voyager%20in%20Space%20Artist%20Concept
-  page_url: NASA Images search: Voyager in Space Artist Concept
+  page_url: "NASA Images search: Voyager in Space Artist Concept"
   local_filename: nasa-catalog-spacecraft.jpg
   license: NASA media source; use subject to NASA image/media guidelines.
   attribution: NASA
