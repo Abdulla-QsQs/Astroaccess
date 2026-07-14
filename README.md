@@ -15,6 +15,20 @@ The project is designed for classroom and outreach use. It combines curated less
 - Visual QA command for checking the 3D catalog
 - Offline-first lesson data stored in YAML
 
+## Snapshots
+
+| Dashboard | Solar system |
+| --- | --- |
+| ![AstroAccess dashboard](docs/snapshots/dashboard.png) | ![Solar system viewer](docs/snapshots/solar-system.png) |
+
+| Earth | Nebula |
+| --- | --- |
+| ![Earth viewer](docs/snapshots/earth.png) | ![Nebula viewer](docs/snapshots/nebula.png) |
+
+| Asteroid belt | James Webb Space Telescope |
+| --- | --- |
+| ![Asteroid belt viewer](docs/snapshots/asteroid-belt.png) | ![James Webb Space Telescope viewer](docs/snapshots/james-webb.png) |
+
 ## Quick start
 
 Install the project from the repository folder:
