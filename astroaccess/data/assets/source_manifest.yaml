@@ -1,0 +1,365 @@
+policy: 'External images and diagrams must be approved before entering generated packets.
+  Store title, URL, license, attribution, local filename, and accessibility notes.
+
+  '
+preferred_sources:
+- name: NASA Images
+  url: https://images.nasa.gov
+  notes: Use for real space imagery. Keep attribution and NASA usage-guideline notes.
+- name: NASA Space Place
+  url: https://spaceplace.nasa.gov
+  notes: Use for educator-friendly topic grounding. Do not copy page text blindly.
+- name: NASA Exoplanet Archive
+  url: https://exoplanetarchive.ipac.caltech.edu
+  notes: Use TAP service for data-heavy exoplanet lessons.
+- name: Wikimedia Commons
+  url: https://commons.wikimedia.org
+  notes: Use only when the per-file license and attribution are clear.
+- name: Solar System Scope Textures
+  url: https://www.solarsystemscope.com/textures/
+  notes: Use the public 2K equirectangular maps for native 3D texture mapping; retain
+    CC BY 4.0 attribution.
+approved_assets:
+- id: solar_system_scope_2k_planet_textures
+  title: Solar System Scope 2K planet texture maps
+  source_url: https://www.solarsystemscope.com/textures/
+  page_url: https://www.solarsystemscope.com/textures/
+  local_filenames:
+  - textures/2k_mercury.jpg
+  - textures/2k_venus_surface.jpg
+  - textures/2k_earth_daymap.jpg
+  - textures/2k_mars.jpg
+  - textures/2k_jupiter.jpg
+  - textures/2k_saturn.jpg
+  - textures/2k_saturn_ring_alpha.png
+  - textures/2k_uranus.jpg
+  - textures/2k_neptune.jpg
+  - textures/2k_sun.jpg
+  - textures/2k_moon.jpg
+  - textures/2k_stars_milky_way.jpg
+  license: Creative Commons Attribution 4.0 International, as stated by Solar System
+    Scope.
+  attribution: Solar System Scope texture maps; maps based on NASA imagery/elevation
+    data according to the source page.
+  accessibility_notes:
+  - Used only as 3D surface textures in the local OpenGL viewer.
+  - Avoid using these as lesson diagrams without surrounding explanatory text.
+- id: astroaccess_generated_deep_space_textures
+  title: AstroAccess generated deep-space OpenGL glow textures
+  source_url: local procedural generation in astroaccess/procedural_assets.py
+  page_url: https://science.nasa.gov/universe/
+  local_filenames:
+  - textures/astro_milky_way_map_glow.png
+  - textures/astro_spiral_galaxy_glow.png
+  - textures/astro_reference_eye_nebula_shell_filled.png
+  - textures/astro_nebula_center_eye.png
+  license: Project-generated visual assets for this AstroAccess project.
+  attribution: AstroAccess procedural visual assets, informed by NASA universe education
+    pages.
+  accessibility_notes:
+  - Used as additive-blended OpenGL visual layers for galaxies and dense texture-mapped
+    3D nebula shells.
+  - These are explanatory/cinematic models, not telescope photographs or numerical
+    relativity simulations.
+- id: nasa_solar_system_eight_planets
+  title: Our Solar System Features Eight Planets
+  source_url: https://images-assets.nasa.gov/image/PIA11800/PIA11800~medium.jpg
+  page_url: https://images.nasa.gov/details/PIA11800
+  local_filename: nasa-solar-system-eight-planets.jpg
+  license: NASA media source; use subject to NASA image/media guidelines.
+  attribution: NASA/JPL-Caltech
+  accessibility_notes:
+  - Used as a broad Solar System visual for the opening lesson.
+  - Pair with simple text because planet scale is hard to show accurately.
+- id: nasa_astronaut_floating_mir
+  title: Astronaut Precourt floats into Mir space station
+  source_url: https://images-assets.nasa.gov/image/sts071-105-021/sts071-105-021~medium.jpg
+  page_url: https://images.nasa.gov/details/sts071-105-021
+  local_filename: nasa-astronaut-floating-mir.jpg
+  license: NASA media source; use subject to NASA image/media guidelines.
+  attribution: NASA
+  accessibility_notes:
+  - Used to introduce gravity and microgravity with a real astronaut image.
+  - Pair with explanation that gravity still exists in orbit.
+- id: nasa_space_place_moon_phases_diagram
+  title: NASA Space Place Moon phases diagram
+  source_url: https://spaceplace.nasa.gov/review/moon-phases/moon-phases.en.png
+  page_url: https://spaceplace.nasa.gov/moon-phases/en/
+  local_filename: nasa-space-place-moon-phases.png
+  license: NASA educational source; use subject to NASA image/media guidelines.
+  attribution: NASA/JPL-Caltech via NASA Space Place
+  accessibility_notes:
+  - Shows Moon phase order and the Moon as seen from Earth.
+  - Use with text explanation because some labels are embedded in the image.
+  - Keep source attribution visible in generated packets.
+- id: nasa_exoplanet_orbit_artist_concept
+  title: Closer to Finding an Earth Artist Concept
+  source_url: https://images-assets.nasa.gov/image/PIA14883/PIA14883~medium.jpg
+  page_url: https://images.nasa.gov/details/PIA14883
+  local_filename: nasa-exoplanet-orbit-artist-concept.jpg
+  license: NASA media source; use subject to NASA image/media guidelines.
+  attribution: NASA/JPL-Caltech
+  accessibility_notes:
+  - Used as a source-backed orbit-related space visual.
+  - Pair with the simplified text because this is an artist concept, not a literal
+    classroom diagram.
+- id: nasa_sdo_sun_active_region
+  title: Detailed Loops Above an Active Region
+  source_url: https://images-assets.nasa.gov/image/PIA22645/PIA22645~medium.jpg
+  page_url: https://images.nasa.gov/details/PIA22645
+  local_filename: nasa-sdo-sun-active-region.jpg
+  license: NASA media source; use subject to NASA image/media guidelines.
+  attribution: NASA/SDO
+  accessibility_notes:
+  - Used as a vivid Sun/star visual for the Stars lesson.
+  - Do not use for direct Sun-viewing activities.
+- id: nasa_spiral_galaxy_m83
+  title: Spiral galaxy M83
+  source_url: https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001262/GSFC_20171208_Archive_e001262~medium.jpg
+  page_url: https://images.nasa.gov/details/GSFC_20171208_Archive_e001262
+  local_filename: nasa-spiral-galaxy-m83.jpg
+  license: NASA media source; use subject to NASA image/media guidelines.
+  attribution: NASA, ESA, and the Hubble Heritage Team
+  accessibility_notes:
+  - Used as a beautiful galaxy visual for deep-space discussion.
+  - Pair with simplified text because galaxy scale is abstract.
+- id: nasa-catalog-earth
+  title: Earth from Space
+  source_url: http://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001386/GSFC_20171208_Archive_e001386~orig.jpg
+  page_url: GSFC_20171208_Archive_e001386
+  local_filename: nasa-catalog-earth.jpg
+  license: NASA media source; use subject to NASA image/media guidelines.
+  attribution: NASA
+  accessibility_notes:
+  - Added to the AstroAccess image catalog for child-facing astronomy packets.
+  - Use as a large visual anchor with explanatory text and visible attribution.
+- id: nasa-catalog-moon
+  title: The Moon
+  source_url: https://images.nasa.gov/details/KSC-72PC-0498
+  page_url: KSC-72PC-0498
+  local_filename: nasa-catalog-moon.jpg
+  license: NASA media source; use subject to NASA image/media guidelines.
+  attribution: NASA
+  accessibility_notes:
+  - Added to the AstroAccess image catalog for child-facing astronomy packets.
+  - Use as a large visual anchor with explanatory text and visible attribution.
+- id: nasa-catalog-sun
+  title: The Sun
+  source_url: http://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001115/GSFC_20171208_Archive_e001115~orig.jpg
+  page_url: GSFC_20171208_Archive_e001115
+  local_filename: nasa-catalog-sun.jpg
+  license: NASA media source; use subject to NASA image/media guidelines.
+  attribution: NASA
+  accessibility_notes:
+  - Added to the AstroAccess image catalog for child-facing astronomy packets.
+  - Use as a large visual anchor with explanatory text and visible attribution.
+- id: nasa-catalog-mercury
+  title: Mercury
+  source_url: http://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001625/GSFC_20171208_Archive_e001625~orig.jpg
+  page_url: GSFC_20171208_Archive_e001625
+  local_filename: nasa-catalog-mercury.jpg
+  license: NASA media source; use subject to NASA image/media guidelines.
+  attribution: NASA
+  accessibility_notes:
+  - Added to the AstroAccess image catalog for child-facing astronomy packets.
+  - Use as a large visual anchor with explanatory text and visible attribution.
+- id: nasa-catalog-venus
+  title: Venus
+  source_url: http://images-assets.nasa.gov/image/PIA00256/PIA00256~orig.jpg
+  page_url: PIA00256
+  local_filename: nasa-catalog-venus.jpg
+  license: NASA media source; use subject to NASA image/media guidelines.
+  attribution: NASA
+  accessibility_notes:
+  - Added to the AstroAccess image catalog for child-facing astronomy packets.
+  - Use as a large visual anchor with explanatory text and visible attribution.
+- id: nasa-catalog-mars
+  title: Mars
+  source_url: http://images-assets.nasa.gov/image/PIA24348/PIA24348~orig.jpg
+  page_url: PIA24348
+  local_filename: nasa-catalog-mars.jpg
+  license: NASA media source; use subject to NASA image/media guidelines.
+  attribution: NASA
+  accessibility_notes:
+  - Added to the AstroAccess image catalog for child-facing astronomy packets.
+  - Use as a large visual anchor with explanatory text and visible attribution.
+- id: nasa-catalog-jupiter
+  title: Jupiter
+  source_url: http://images-assets.nasa.gov/image/PIA25020/PIA25020~orig.jpg
+  page_url: PIA25020
+  local_filename: nasa-catalog-jupiter.jpg
+  license: NASA media source; use subject to NASA image/media guidelines.
+  attribution: NASA
+  accessibility_notes:
+  - Added to the AstroAccess image catalog for child-facing astronomy packets.
+  - Use as a large visual anchor with explanatory text and visible attribution.
+- id: nasa-catalog-saturn
+  title: Saturn
+  source_url: https://images.nasa.gov/search?q=Color%20Between%20Moons
+  page_url: NASA Images search: Color Between Moons
+  local_filename: nasa-catalog-saturn.jpg
+  license: NASA media source; use subject to NASA image/media guidelines.
+  attribution: NASA
+  accessibility_notes:
+  - Added to the AstroAccess image catalog for child-facing astronomy packets.
+  - Use as a large visual anchor with explanatory text and visible attribution.
+- id: nasa-catalog-uranus
+  title: Uranus
+  source_url: http://images-assets.nasa.gov/image/PIA01535/PIA01535~orig.jpg
+  page_url: PIA01535
+  local_filename: nasa-catalog-uranus.jpg
+  license: NASA media source; use subject to NASA image/media guidelines.
+  attribution: NASA
+  accessibility_notes:
+  - Added to the AstroAccess image catalog for child-facing astronomy packets.
+  - Use as a large visual anchor with explanatory text and visible attribution.
+- id: nasa-catalog-neptune
+  title: Neptune
+  source_url: http://images-assets.nasa.gov/image/PIA18669/PIA18669~orig.jpg
+  page_url: PIA18669
+  local_filename: nasa-catalog-neptune.jpg
+  license: NASA media source; use subject to NASA image/media guidelines.
+  attribution: NASA
+  accessibility_notes:
+  - Added to the AstroAccess image catalog for child-facing astronomy packets.
+  - Use as a large visual anchor with explanatory text and visible attribution.
+- id: nasa-catalog-asteroid
+  title: Asteroid
+  source_url: https://images.nasa.gov/search?q=Bennu%20Northern%20Hemisphere%20Close%20Up
+  page_url: NASA Images search: Bennu Northern Hemisphere Close Up
+  local_filename: nasa-catalog-asteroid.jpg
+  license: NASA media source; use subject to NASA image/media guidelines.
+  attribution: NASA
+  accessibility_notes:
+  - Added to the AstroAccess image catalog for child-facing astronomy packets.
+  - Use as a large visual anchor with explanatory text and visible attribution.
+- id: nasa-catalog-comet
+  title: Comet
+  source_url: http://images-assets.nasa.gov/image/EPB_Comet-TsuchinchanATLAS-C2023A3/EPB_Comet-TsuchinchanATLAS-C2023A3~orig.JPG
+  page_url: EPB_Comet-TsuchinchanATLAS-C2023A3
+  local_filename: nasa-catalog-comet.jpg
+  license: NASA media source; use subject to NASA image/media guidelines.
+  attribution: NASA
+  accessibility_notes:
+  - Added to the AstroAccess image catalog for child-facing astronomy packets.
+  - Use as a large visual anchor with explanatory text and visible attribution.
+- id: nasa-catalog-meteor
+  title: Meteor Shower
+  source_url: http://images-assets.nasa.gov/image/NHQ202508030001/NHQ202508030001~orig.jpg
+  page_url: NHQ202508030001
+  local_filename: nasa-catalog-meteor.jpg
+  license: NASA media source; use subject to NASA image/media guidelines.
+  attribution: NASA
+  accessibility_notes:
+  - Added to the AstroAccess image catalog for child-facing astronomy packets.
+  - Use as a large visual anchor with explanatory text and visible attribution.
+- id: nasa-catalog-stars
+  title: Stars
+  source_url: http://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001677/GSFC_20171208_Archive_e001677~orig.jpg
+  page_url: GSFC_20171208_Archive_e001677
+  local_filename: nasa-catalog-stars.jpg
+  license: NASA media source; use subject to NASA image/media guidelines.
+  attribution: NASA
+  accessibility_notes:
+  - Added to the AstroAccess image catalog for child-facing astronomy packets.
+  - Use as a large visual anchor with explanatory text and visible attribution.
+- id: nasa-catalog-constellation
+  title: Constellation
+  source_url: http://images-assets.nasa.gov/image/PIA08655/PIA08655~orig.jpg
+  page_url: PIA08655
+  local_filename: nasa-catalog-constellation.jpg
+  license: NASA media source; use subject to NASA image/media guidelines.
+  attribution: NASA
+  accessibility_notes:
+  - Added to the AstroAccess image catalog for child-facing astronomy packets.
+  - Use as a large visual anchor with explanatory text and visible attribution.
+- id: nasa-catalog-nebula
+  title: Nebula
+  source_url: http://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000273/GSFC_20171208_Archive_e000273~orig.jpg
+  page_url: GSFC_20171208_Archive_e000273
+  local_filename: nasa-catalog-nebula.jpg
+  license: NASA media source; use subject to NASA image/media guidelines.
+  attribution: NASA
+  accessibility_notes:
+  - Added to the AstroAccess image catalog for child-facing astronomy packets.
+  - Use as a large visual anchor with explanatory text and visible attribution.
+- id: nasa-catalog-galaxy
+  title: Galaxy
+  source_url: http://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000687/GSFC_20171208_Archive_e000687~orig.jpg
+  page_url: GSFC_20171208_Archive_e000687
+  local_filename: nasa-catalog-galaxy.jpg
+  license: NASA media source; use subject to NASA image/media guidelines.
+  attribution: NASA
+  accessibility_notes:
+  - Added to the AstroAccess image catalog for child-facing astronomy packets.
+  - Use as a large visual anchor with explanatory text and visible attribution.
+- id: nasa-catalog-milky-way
+  title: Milky Way
+  source_url: https://images.nasa.gov/details/PIA13932
+  page_url: PIA13932
+  local_filename: nasa-catalog-milky-way.jpg
+  license: NASA media source; use subject to NASA image/media guidelines.
+  attribution: NASA
+  accessibility_notes:
+  - Added to the AstroAccess image catalog for child-facing astronomy packets.
+  - Use as a large visual anchor with explanatory text and visible attribution.
+- id: nasa-catalog-telescope
+  title: Space Telescope
+  source_url: https://images.nasa.gov/details/s31-04-027
+  page_url: s31-04-027
+  local_filename: nasa-catalog-telescope.jpg
+  license: NASA media source; use subject to NASA image/media guidelines.
+  attribution: NASA
+  accessibility_notes:
+  - Added to the AstroAccess image catalog for child-facing astronomy packets.
+  - Use as a large visual anchor with explanatory text and visible attribution.
+- id: nasa-catalog-astronaut
+  title: Astronaut
+  source_url: http://images-assets.nasa.gov/image/jsc2024e055523/jsc2024e055523~orig.jpg
+  page_url: jsc2024e055523
+  local_filename: nasa-catalog-astronaut.jpg
+  license: NASA media source; use subject to NASA image/media guidelines.
+  attribution: NASA
+  accessibility_notes:
+  - Added to the AstroAccess image catalog for child-facing astronomy packets.
+  - Use as a large visual anchor with explanatory text and visible attribution.
+- id: nasa-catalog-rocket
+  title: Rocket Launch
+  source_url: http://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000127/GSFC_20171208_Archive_e000127~orig.jpg
+  page_url: GSFC_20171208_Archive_e000127
+  local_filename: nasa-catalog-rocket.jpg
+  license: NASA media source; use subject to NASA image/media guidelines.
+  attribution: NASA
+  accessibility_notes:
+  - Added to the AstroAccess image catalog for child-facing astronomy packets.
+  - Use as a large visual anchor with explanatory text and visible attribution.
+- id: nasa-catalog-spacecraft
+  title: Spacecraft
+  source_url: https://images.nasa.gov/search?q=Voyager%20in%20Space%20Artist%20Concept
+  page_url: NASA Images search: Voyager in Space Artist Concept
+  local_filename: nasa-catalog-spacecraft.jpg
+  license: NASA media source; use subject to NASA image/media guidelines.
+  attribution: NASA
+  accessibility_notes:
+  - Added to the AstroAccess image catalog for child-facing astronomy packets.
+  - Use as a large visual anchor with explanatory text and visible attribution.
+- id: nasa-catalog-solar-system
+  title: Solar System
+  source_url: http://images-assets.nasa.gov/image/PIA22192/PIA22192~orig.jpg
+  page_url: PIA22192
+  local_filename: nasa-catalog-solar-system.jpg
+  license: NASA media source; use subject to NASA image/media guidelines.
+  attribution: NASA
+  accessibility_notes:
+  - Added to the AstroAccess image catalog for child-facing astronomy packets.
+  - Use as a large visual anchor with explanatory text and visible attribution.
+- id: nasa-catalog-space-station
+  title: Space Station
+  source_url: http://images-assets.nasa.gov/image/jsc2026e004045/jsc2026e004045~orig.jpg
+  page_url: jsc2026e004045
+  local_filename: nasa-catalog-space-station.jpg
+  license: NASA media source; use subject to NASA image/media guidelines.
+  attribution: NASA
+  accessibility_notes:
+  - Added to the AstroAccess image catalog for child-facing astronomy packets.
+  - Use as a large visual anchor with explanatory text and visible attribution.

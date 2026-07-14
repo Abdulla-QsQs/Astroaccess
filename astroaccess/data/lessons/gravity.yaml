@@ -1,0 +1,51 @@
+slug: gravity
+title: Gravity
+age_group: 8-12
+reading_level: simple
+summary: >
+  A simple lesson about gravity as a pull between objects.
+  Students connect falling, weight, and orbits to the same idea.
+learning_goals:
+  - Explain that gravity pulls objects together.
+  - Describe why objects fall toward Earth.
+  - Connect gravity to planets staying near the Sun.
+key_words:
+  gravity: A pull between objects.
+  pull: A force that brings things closer.
+  weight: How strongly gravity pulls on something.
+  orbit: A path around another object.
+content_blocks:
+  - heading: Gravity is a pull
+    body: Gravity pulls objects toward each other. Earth pulls us toward the ground.
+  - heading: Gravity helps things fall
+    body: When you drop a ball, gravity pulls it down toward Earth.
+  - heading: Gravity works in space
+    body: The Sun pulls on the planets. This pull helps planets stay in orbit.
+  - heading: Gravity is invisible
+    body: We cannot see gravity. We can see what gravity does.
+diagrams:
+  - id: astronaut_microgravity_visual
+    type: approved_asset
+    title: NASA astronaut floating image
+    asset_id: nasa_astronaut_floating_mir
+    accessibility_goal: Connect gravity to a real spaceflight visual.
+source_notes:
+  - title: NASA Space Place gravity resources
+    url: https://spaceplace.nasa.gov/
+    license: NASA educational source; use subject to NASA media guidelines.
+    attribution: NASA Space Place
+  - title: NASA Solar System Exploration
+    url: https://science.nasa.gov/solar-system/
+    license: NASA educational source; use subject to NASA media guidelines.
+    attribution: NASA
+accessibility_notes:
+  - Uses familiar objects before space examples.
+  - Avoids equations and abstract force notation.
+  - Can be paired with a tactile arrow diagram.
+narration:
+  - Gravity is a pull.
+  - Earth pulls objects toward the ground.
+  - That is why a dropped ball falls.
+  - Gravity also works in space.
+  - The Sun pulls on the planets.
+  - This pull helps planets stay in orbit.

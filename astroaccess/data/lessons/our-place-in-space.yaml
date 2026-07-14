@@ -1,0 +1,51 @@
+slug: our-place-in-space
+title: Our Place in Space
+age_group: 8-12
+reading_level: simple
+summary: >
+  A gentle introduction to Earth, the Moon, the Sun, and the Solar System.
+  Students learn that Earth is our home planet and one planet among others.
+learning_goals:
+  - Identify Earth as our home planet.
+  - Explain that Earth moves around the Sun.
+  - Describe the Moon as an object that moves around Earth.
+key_words:
+  Earth: The planet where we live.
+  Sun: The star at the center of our Solar System.
+  planet: A large round object that moves around a star.
+  Solar System: The Sun and the objects that move around it.
+content_blocks:
+  - heading: Earth is our home
+    body: Earth is the planet where we live. It has land, water, air, and life.
+  - heading: The Sun is a star
+    body: The Sun gives Earth light and warmth. It is the closest star to us.
+  - heading: The Moon is near Earth
+    body: The Moon moves around Earth. We can often see it in the sky.
+  - heading: We are part of a bigger system
+    body: Earth is one planet in the Solar System. The Solar System has planets, moons, asteroids, and comets.
+diagrams:
+  - id: solar_system_intro_visual
+    type: approved_asset
+    title: NASA Solar System eight planets image
+    asset_id: nasa_solar_system_eight_planets
+    accessibility_goal: Give the opening lesson a clear source-backed Solar System picture.
+source_notes:
+  - title: NASA Solar System Exploration
+    url: https://science.nasa.gov/solar-system/
+    license: NASA educational source; use subject to NASA media guidelines.
+    attribution: NASA
+  - title: NASA Space Place
+    url: https://spaceplace.nasa.gov/
+    license: NASA educational source; use subject to NASA media guidelines.
+    attribution: NASA Space Place
+accessibility_notes:
+  - Uses short definitions and concrete object names.
+  - Avoids scale claims that need complex numerical comparison.
+  - Designed for one visual idea at a time.
+narration:
+  - Today we are learning where Earth is in space.
+  - Earth is our home planet.
+  - The Sun is the closest star to us.
+  - Earth moves around the Sun.
+  - The Moon moves around Earth.
+  - Earth, the Moon, the Sun, and the planets are part of the Solar System.

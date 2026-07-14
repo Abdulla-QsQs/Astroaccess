@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "astroaccess"
+version = "0.1.0"
+description = "Offline-first accessible astronomy lesson packet generator."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "click>=8.1",
+  "PyYAML>=6.0",
+  "Pillow>=10.0",
+  "reportlab>=5.0",
+  "requests>=2.32",
+  "beautifulsoup4>=4.15",
+  "pyttsx3>=2.99",
+  "trimesh>=4.12",
+  "numpy>=1.26",
+  "pygame>=2.6",
+  "PyOpenGL>=3.1",
+  "colorama>=0.4.6",
+  "edge-tts>=7.2",
+  "scipy>=1.11",
+]
+
+[project.optional-dependencies]
+exports = [
+  "fpdf2>=2.7",
+  "python-pptx>=0.6.23",
+]
+
+[project.scripts]
+astro = "astroaccess.cli:main"
+astroaccess = "astroaccess.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["astroaccess*"]
+
+[tool.setuptools.package-data]
+astroaccess = [
+  "data/**/*.yaml",
+  "data/**/*.jpg",
+  "data/**/*.png",
+]

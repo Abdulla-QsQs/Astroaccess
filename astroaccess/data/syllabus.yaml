@@ -1,0 +1,53 @@
+title: AstroAccess v1 Curated Syllabus
+design_principle: >
+  Use approved astronomy sources and deterministic accessibility templates.
+  Do not generate unsupported claims.
+age_band: 8-12
+reading_level: simple
+lessons:
+  - slug: our-place-in-space
+    title: Our Place in Space
+    status: planned
+    core_question: Where are Earth, the Moon, the Sun, and the planets?
+    preferred_sources:
+      - NASA Space Place
+      - NASA Solar System Exploration
+      - NASA Images
+  - slug: gravity
+    title: Gravity
+    status: planned
+    core_question: Why do things fall, and why do planets stay near the Sun?
+    preferred_sources:
+      - NASA Space Place
+      - NASA Solar System Exploration
+  - slug: moon-phases
+    title: Moon Phases
+    status: demo-ready
+    core_question: Why does the Moon look different during the month?
+    preferred_sources:
+      - NASA Space Place
+      - NASA Moon facts
+      - Custom high-contrast SVG diagram
+  - slug: orbits
+    title: Orbits
+    status: planned
+    core_question: How do planets move around stars?
+    preferred_sources:
+      - NASA Solar System Exploration
+      - NASA Images
+  - slug: stars
+    title: Stars
+    status: planned
+    core_question: What are stars, and why do they look different?
+    preferred_sources:
+      - NASA Space Place
+      - NASA Universe
+      - NASA Images
+  - slug: galaxies-and-deep-space
+    title: Galaxies & Deep Space
+    status: planned
+    core_question: What is a galaxy, and where is our Solar System?
+    preferred_sources:
+      - NASA Universe
+      - NASA Images
+

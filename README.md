@@ -1,0 +1,127 @@
+# AstroAccess
+
+AstroAccess is an offline-first astronomy learning toolkit for building accessible lesson packets and opening local 3D space scenes.
+
+The project is designed for classroom and outreach use. It combines curated lesson files, approved public space imagery, narration exports, clean PDF packets, and a native OpenGL viewer for planets, spacecraft, nebulae, galaxies, and other astronomy objects.
+
+## Highlights
+
+- Interactive dashboard-style command-line interface
+- Accessible astronomy lesson packets
+- PDF exports with structured reading flow
+- Narration scripts and spoken audio output
+- Local 3D viewer powered by pygame and PyOpenGL
+- Texture-mapped planet scenes and curated NASA/public assets
+- Visual QA command for checking the 3D catalog
+- Offline-first lesson data stored in YAML
+
+## Quick start
+
+Install the project from the repository folder:
+
+```cmd
+pip install -e .
+```
+
+Open the AstroAccess dashboard:
+
+```cmd
+astro
+```
+
+From the dashboard, use the numbered menu:
+
+```text
+1. Catalog
+2. View 3D object
+3. Build lesson packet
+4. Lessons
+5. 3D visual QA
+6. Help / controls
+7. Fullscreen solar system
+0. Exit
+```
+
+The dashboard keeps the controls in the left panel and loops planet ASCII art on the right.
+
+## Direct commands
+
+The dashboard is the easiest path, but direct commands are still available.
+
+```cmd
+astro catalog
+astro make moon-phases --all
+astro make stars --pdf
+astro make orbits --audio
+astro view solar-system
+astro view earth
+astro view asteroid-belt
+astro view telescope
+astro view webb
+astro view solar-system --fullscreen
+astro 3d qa
+```
+
+Generated lesson packets, audio files, screenshots, and downloaded models are written to `outputs/`.
+
+## 3D viewer controls
+
+The native viewer uses the same controls for every 3D object:
+
+- Drag: rotate
+- Mouse wheel: zoom
+- Space: pause or resume auto-spin
+- R: reset view
+- F11: toggle fullscreen
+- Q or Esc: close
+
+Useful aliases:
+
+```cmd
+astro view telescope
+astro view hubble
+astro view webb
+astro view jwst
+```
+
+## Lesson catalog
+
+The current syllabus includes:
+
+- Our Place in Space
+- Gravity
+- Moon Phases
+- Orbits
+- Stars
+- Galaxies and Deep Space
+
+Each lesson is stored as structured YAML so the export pipeline stays repeatable and easy to review.
+
+## Asset policy
+
+AstroAccess uses curated public astronomy assets and local generated diagrams. Source metadata is stored in the project manifest so images and textures can be reviewed before use.
+
+Generated files and downloaded model caches are not committed to the repository. Rebuild them locally with the CLI when needed.
+
+## Project layout
+
+```text
+astroaccess/
+  cli.py                    command-line dashboard and commands
+  viewer3d.py               native OpenGL viewer
+  exporters/                PDF, HTML, narration, and presentation exporters
+  data/
+    lessons/                lesson YAML files
+    catalog/three_d.yaml    3D object catalog
+    assets/                 approved images, textures, and manifests
+outputs/                    generated local files, ignored by git
+```
+
+## Development checks
+
+```cmd
+python -m compileall astroaccess
+astro 3d qa asteroid-belt --frames 6 --output-dir outputs\3d-qa
+```
+
+The repository is intentionally source-focused. Large generated PDFs, audio files, visual QA captures, and downloaded public 3D models stay local in `outputs/`.

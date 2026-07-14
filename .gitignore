@@ -1,0 +1,19 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+tmp/
+.agents/
+.codex/
+
+# Generated PDFs, audio, HTML, visual QA captures, and downloaded public 3D models.
+outputs/
+
+# Local operating-system/editor noise.
+.DS_Store
+Thumbs.db
+desktop.ini

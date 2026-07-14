@@ -1,0 +1,51 @@
+slug: stars
+title: Stars
+age_group: 8-12
+reading_level: simple
+summary: >
+  A lesson about stars as hot glowing balls of gas.
+  Students connect the Sun to the stars they see at night.
+learning_goals:
+  - Explain that the Sun is a star.
+  - Describe stars as hot and glowing.
+  - Notice that stars can have different colors and sizes.
+key_words:
+  star: A hot glowing ball of gas.
+  Sun: The star closest to Earth.
+  light: Energy that helps us see.
+  color: What our eyes see from different kinds of light.
+content_blocks:
+  - heading: The Sun is a star
+    body: The Sun is the closest star to Earth. It looks bigger because it is near us.
+  - heading: Stars give off light
+    body: Stars are very hot. They give off light that can travel through space.
+  - heading: Stars can look different
+    body: Some stars look bright. Some stars look dim. Some stars have different colors.
+  - heading: Stars are far away
+    body: Most stars are very far from Earth. That is why they look small in the night sky.
+diagrams:
+  - id: sun_active_region_visual
+    type: approved_asset
+    title: NASA SDO Sun active region image
+    asset_id: nasa_sdo_sun_active_region
+    accessibility_goal: Show a vivid real star image using the Sun.
+source_notes:
+  - title: NASA Universe - Stars
+    url: https://science.nasa.gov/universe/stars/
+    license: NASA educational source; use subject to NASA media guidelines.
+    attribution: NASA
+  - title: NASA Space Place
+    url: https://spaceplace.nasa.gov/
+    license: NASA educational source; use subject to NASA media guidelines.
+    attribution: NASA Space Place
+accessibility_notes:
+  - Connects stars to the familiar Sun first.
+  - Avoids unsafe direct Sun viewing activities.
+  - Uses color and size as optional visual extensions.
+narration:
+  - The Sun is a star.
+  - It is the closest star to Earth.
+  - Stars are hot and bright.
+  - Stars make their own light.
+  - Many stars are very far away.
+  - That is why they look small in the night sky.

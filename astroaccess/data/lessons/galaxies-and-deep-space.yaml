@@ -1,0 +1,50 @@
+slug: galaxies-and-deep-space
+title: Galaxies and Deep Space
+age_group: 8-12
+reading_level: simple
+summary: >
+  A lesson about galaxies as huge groups of stars.
+  Students learn that our Sun is part of the Milky Way galaxy.
+learning_goals:
+  - Define a galaxy as a huge group of stars.
+  - Identify the Milky Way as our galaxy.
+  - Explain that deep space contains many galaxies.
+key_words:
+  galaxy: A huge group of stars, gas, and dust.
+  Milky Way: The galaxy that contains our Solar System.
+  deep space: Space far beyond our Solar System.
+  telescope: A tool that helps us see faraway objects.
+content_blocks:
+  - heading: Galaxies hold many stars
+    body: A galaxy is a huge group of stars, gas, and dust.
+  - heading: We live in the Milky Way
+    body: Our Sun is one star in the Milky Way galaxy.
+  - heading: Deep space is full of galaxies
+    body: Telescopes show us many galaxies far beyond our Solar System.
+  - heading: Space is very large
+    body: We use pictures, models, and stories to help us understand deep space.
+diagrams:
+  - id: spiral_galaxy_visual
+    type: approved_asset
+    title: NASA spiral galaxy image
+    asset_id: nasa_spiral_galaxy_m83
+    accessibility_goal: Use a beautiful source-backed galaxy image for deep-space discussion.
+source_notes:
+  - title: NASA Universe - Galaxies
+    url: https://science.nasa.gov/universe/galaxies/
+    license: NASA educational source; use subject to NASA media guidelines.
+    attribution: NASA
+  - title: NASA Images
+    url: https://images.nasa.gov/
+    license: NASA media source; use subject to NASA media guidelines.
+    attribution: NASA
+accessibility_notes:
+  - Uses group and home-galaxy concepts before scale.
+  - Avoids overwhelming numbers in the main text.
+  - Designed to pair with large, beautiful NASA imagery.
+narration:
+  - A galaxy is a huge group of stars.
+  - Our Sun is one star in the Milky Way.
+  - The Milky Way is our galaxy.
+  - Deep space has many galaxies.
+  - Telescopes help us see faraway galaxies.

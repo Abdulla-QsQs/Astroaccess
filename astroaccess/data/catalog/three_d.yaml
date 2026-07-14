@@ -1,0 +1,240 @@
+source_policy: >
+  Public 3D objects must be source-backed. Prefer NASA 3D Resources.
+  Planetary texture maps use Solar System Scope public 2K equirectangular
+  maps made for 3D rendering and based on NASA imagery/elevation data.
+  GLB can be previewed directly in the generated web viewer. STL is cataloged
+  for download/printing and may need a specialized viewer.
+objects:
+  - id: solar-system
+    title: Clean Solar System
+    category: solar-system
+    format: procedural
+    procedure: solar_system
+    page_url: https://science.nasa.gov/solar-system/
+    asset_url: procedural://solar-system
+    attribution: NASA Solar System Exploration facts; Solar System Scope CC BY 4.0 texture maps; OpenGL scene by AstroAccess
+    notes: Clean texture-mapped Solar System model with readable planet labels and orbit rings.
+  - id: sun
+    title: Sun
+    category: star
+    format: procedural
+    procedure: sun
+    texture: 2k_sun.jpg
+    page_url: https://science.nasa.gov/sun/
+    asset_url: procedural://sun
+    attribution: NASA Sun facts; Solar System Scope CC BY 4.0 texture map; OpenGL scene by AstroAccess
+    notes: Texture-mapped glowing star model for the Sun.
+  - id: mercury
+    title: Mercury
+    category: planet
+    format: procedural
+    procedure: planet
+    texture: 2k_mercury.jpg
+    color: [0.62, 0.58, 0.52]
+    page_url: https://science.nasa.gov/mercury/
+    asset_url: procedural://mercury
+    attribution: NASA Solar System Exploration facts; Solar System Scope CC BY 4.0 texture map; OpenGL scene by AstroAccess
+    notes: Texture-mapped Mercury model.
+  - id: venus
+    title: Venus
+    category: planet
+    format: procedural
+    procedure: planet
+    texture: 2k_venus_surface.jpg
+    color: [0.95, 0.72, 0.38]
+    page_url: https://science.nasa.gov/venus/
+    asset_url: procedural://venus
+    attribution: NASA Solar System Exploration facts; Solar System Scope CC BY 4.0 texture map; OpenGL scene by AstroAccess
+    notes: Texture-mapped Venus surface model.
+  - id: earth
+    title: Earth
+    category: planet
+    format: procedural
+    procedure: earth
+    texture: 2k_earth_daymap.jpg
+    color: [0.20, 0.48, 0.95]
+    page_url: https://science.nasa.gov/earth/
+    asset_url: procedural://earth
+    attribution: NASA Earth facts; Solar System Scope CC BY 4.0 texture map; OpenGL scene by AstroAccess
+    notes: Clean texture-mapped Earth globe.
+  - id: moon
+    title: Moon
+    category: moon
+    format: procedural
+    procedure: moon
+    texture: 2k_moon.jpg
+    color: [0.72, 0.72, 0.74]
+    page_url: https://science.nasa.gov/moon/
+    asset_url: procedural://moon
+    attribution: NASA Moon facts; Solar System Scope CC BY 4.0 texture map; OpenGL scene by AstroAccess
+    notes: Texture-mapped Moon model.
+  - id: mars
+    title: Mars
+    category: planet
+    format: procedural
+    procedure: planet
+    texture: 2k_mars.jpg
+    color: [0.86, 0.34, 0.20]
+    page_url: https://science.nasa.gov/mars/
+    asset_url: procedural://mars
+    attribution: NASA Mars facts; Solar System Scope CC BY 4.0 texture map; OpenGL scene by AstroAccess
+    notes: Texture-mapped Mars model.
+  - id: jupiter
+    title: Jupiter
+    category: planet
+    format: procedural
+    procedure: striped_planet
+    texture: 2k_jupiter.jpg
+    color: [0.86, 0.66, 0.46]
+    page_url: https://science.nasa.gov/jupiter/
+    asset_url: procedural://jupiter
+    attribution: NASA Jupiter facts; Solar System Scope CC BY 4.0 texture map; OpenGL scene by AstroAccess
+    notes: Texture-mapped Jupiter model with real banded surface cues.
+  - id: saturn
+    title: Saturn
+    category: planet
+    format: procedural
+    procedure: ringed_planet
+    texture: 2k_saturn.jpg
+    ring_texture: 2k_saturn_ring_alpha.png
+    color: [0.92, 0.78, 0.48]
+    page_url: https://science.nasa.gov/saturn/
+    asset_url: procedural://saturn
+    attribution: NASA Saturn facts; Solar System Scope CC BY 4.0 texture maps; OpenGL scene by AstroAccess
+    notes: Texture-mapped Saturn model with clean ring rendering.
+  - id: uranus
+    title: Uranus
+    category: planet
+    format: procedural
+    procedure: planet
+    texture: 2k_uranus.jpg
+    color: [0.50, 0.86, 0.88]
+    page_url: https://science.nasa.gov/uranus/
+    asset_url: procedural://uranus
+    attribution: NASA Uranus facts; Solar System Scope CC BY 4.0 texture map; OpenGL scene by AstroAccess
+    notes: Texture-mapped Uranus model.
+  - id: neptune
+    title: Neptune
+    category: planet
+    format: procedural
+    procedure: planet
+    texture: 2k_neptune.jpg
+    color: [0.20, 0.36, 0.90]
+    page_url: https://science.nasa.gov/neptune/
+    asset_url: procedural://neptune
+    attribution: NASA Neptune facts; Solar System Scope CC BY 4.0 texture map; OpenGL scene by AstroAccess
+    notes: Texture-mapped Neptune model.
+  - id: spiral-galaxy
+    title: Spiral Galaxy
+    category: galaxy
+    format: procedural
+    procedure: spiral_galaxy
+    page_url: https://science.nasa.gov/universe/galaxies/
+    asset_url: procedural://spiral-galaxy
+    attribution: NASA galaxy education pages; procedural OpenGL model by AstroAccess
+    notes: Enhanced spiral galaxy scene with glowing arms, bright center, and structure labels.
+  - id: milky-way
+    title: Milky Way Galaxy
+    category: galaxy
+    format: procedural
+    procedure: spiral_galaxy
+    page_url: https://science.nasa.gov/universe/galaxies/
+    asset_url: procedural://milky-way
+    attribution: NASA galaxy education pages; procedural OpenGL model by AstroAccess
+    notes: Enhanced Milky Way-style map with glowing spiral arms and labeled Sun neighborhood.
+  - id: colorful-nebula
+    title: Colorful Nebula
+    category: nebula
+    format: procedural
+    procedure: nebula
+    page_url: https://science.nasa.gov/universe/nebulae/
+    asset_url: procedural://colorful-nebula
+    attribution: NASA nebula education pages; Helix Nebula public reference imagery and structural studies; procedural OpenGL model by AstroAccess
+    notes: "Dense native 3D eye-nebula model matched to the supplied reference: smooth red-orange outer shell, cream/gold inner glow, dark-blue central sphere, electric-blue rim, embedded speckles, and soft lighting."
+    geometry:
+      - shell: generated high-resolution nebula texture mapped onto translucent 3D ellipsoid shells
+      - glow: nested additive 3D ellipsoid layers for dense continuous light instead of sparse dots
+      - center: opaque dark-blue 3D eye sphere with additive blue rim rings
+      - speckles: subtle embedded points on/inside the shell for reference-like star flecks
+    verification: No flat nebula PNG plane or billboard texture is used; the texture is mapped onto rotating 3D shells.
+  - id: asteroid-belt
+    title: Asteroid Belt
+    category: asteroid-belt
+    format: procedural
+    procedure: asteroid_belt
+    page_url: https://science.nasa.gov/solar-system/asteroids/
+    asset_url: procedural://asteroid-belt
+    attribution: NASA asteroid education pages; procedural OpenGL model by AstroAccess
+    notes: Raw uncolored grayscale asteroid belt scene with rocky chunks and orbital lanes.
+  - id: asteroid-1999-rq36
+    title: 1999 RQ36 asteroid
+    category: asteroid
+    format: glb
+    page_url: https://science.nasa.gov/3d-resources/1999-rq36-asteroid/
+    asset_url: https://assets.science.nasa.gov/content/dam/science/cds/3d/resources/model/1999-rq36-asteroid/1999%20RQ36%20asteroid.glb
+    attribution: NASA/Christopher R. Meaney
+    notes: Source-backed NASA 3D Resources GLB model for asteroid 1999 RQ36.
+  - id: astronaut
+    title: Astronaut
+    category: astronaut
+    format: glb
+    page_url: https://github.com/nasa/NASA-3D-Resources/tree/master/3D%20Models/Astronaut
+    asset_url: https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Astronaut/Astronaut.glb
+    attribution: NASA 3D Resources
+    notes: Source-backed NASA astronaut GLB model for local AstroAccess 3D viewing.
+  - id: apollo-lunar-module
+    title: Apollo Lunar Module
+    category: lunar
+    format: glb
+    page_url: https://github.com/nasa/NASA-3D-Resources/tree/master/3D%20Models/Apollo%20Lunar%20Module
+    asset_url: https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Apollo%20Lunar%20Module/Apollo%20Lunar%20Module.glb
+    attribution: NASA 3D Resources
+    notes: Source-backed NASA Apollo Lunar Module GLB model.
+  - id: space-shuttle
+    title: Space Shuttle
+    category: spacecraft
+    format: glb
+    page_url: https://github.com/nasa/NASA-3D-Resources/tree/master/3D%20Models/Space%20Shuttle%20%28A%29
+    asset_url: https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Space%20Shuttle%20%28A%29/Space%20Shuttle%20%28A%29.glb
+    attribution: NASA 3D Resources
+    notes: Source-backed NASA Space Shuttle GLB model.
+  - id: ares-1-rocket
+    title: Ares I Rocket
+    category: rocket
+    format: glb
+    page_url: https://github.com/nasa/NASA-3D-Resources/tree/master/3D%20Models/Ares%201%20%28A%29
+    asset_url: https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Ares%201%20%28A%29/Ares%201%20%28A%29.glb
+    attribution: NASA 3D Resources
+    notes: Source-backed NASA Ares I rocket GLB model.
+  - id: explorer-jupiter-c-rocket
+    title: Explorer Jupiter-C Rocket
+    category: rocket
+    format: glb
+    page_url: https://github.com/nasa/NASA-3D-Resources/tree/master/3D%20Models/Explorer%20Jupiter-C%20Rocket
+    asset_url: https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Explorer%20Jupiter-C%20Rocket/Explorer%20Jupiter-C%20Rocket.glb
+    attribution: NASA 3D Resources
+    notes: Source-backed NASA Explorer Jupiter-C rocket GLB model.
+  - id: hubble-space-telescope
+    title: Hubble Space Telescope
+    category: telescope
+    format: glb
+    page_url: https://github.com/nasa/NASA-3D-Resources/tree/master/3D%20Models/Hubble%20Space%20Telescope%20%28A%29
+    asset_url: https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Hubble%20Space%20Telescope%20%28A%29/Hubble%20Space%20Telescope%20%28A%29.glb
+    attribution: NASA 3D Resources
+    notes: Source-backed NASA Hubble Space Telescope GLB model.
+  - id: james-webb-space-telescope
+    title: James Webb Space Telescope
+    category: telescope
+    format: glb
+    page_url: https://github.com/nasa/NASA-3D-Resources/tree/master/3D%20Models/James%20Webb%20Space%20Telescope%20%28A%29
+    asset_url: https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/James%20Webb%20Space%20Telescope%20%28A%29/James%20Webb%20Space%20Telescope%20%28A%29.glb
+    attribution: NASA 3D Resources
+    notes: Source-backed NASA James Webb Space Telescope GLB model.
+  - id: lunar-reconnaissance-orbiter
+    title: Lunar Reconnaissance Orbiter
+    category: spacecraft
+    format: glb
+    page_url: https://github.com/nasa/NASA-3D-Resources/tree/master/3D%20Models/Lunar%20Reconnaissance%20Orbiter%20%28A%29
+    asset_url: https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Lunar%20Reconnaissance%20Orbiter%20%28A%29/Lunar%20Reconnaissance%20Orbiter%20%28A%29.glb
+    attribution: NASA 3D Resources
+    notes: Source-backed NASA Lunar Reconnaissance Orbiter GLB model.

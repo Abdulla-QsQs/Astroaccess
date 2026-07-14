@@ -1,0 +1,16 @@
+click>=8.1
+PyYAML>=6.0
+Pillow>=10.0
+fpdf2>=2.7
+python-pptx>=0.6.23
+reportlab>=5.0
+requests>=2.32
+beautifulsoup4>=4.15
+pyttsx3>=2.99
+trimesh>=4.12
+numpy>=1.26
+pygame>=2.6
+PyOpenGL>=3.1
+colorama>=0.4.6
+edge-tts>=7.2
+scipy>=1.11

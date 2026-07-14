@@ -1,0 +1,67 @@
+purpose: >
+  Planned public-source searches for AstroAccess v1.
+  Assets found through these searches must be reviewed before being added to source_manifest.yaml.
+rules:
+  - Prefer NASA sources for real astronomy imagery.
+  - Prefer custom generated SVG for accessibility-critical diagrams.
+  - Use Wikimedia Commons only when the exact file license is clear.
+  - Record attribution before using any external file in a packet.
+  - Do not imply NASA or any public source endorses AstroAccess.
+lesson_queries:
+  our-place-in-space:
+    nasa_images:
+      - solar system planets
+      - Earth Moon Sun
+      - Earth from space
+    custom_diagrams:
+      - Earth Moon Sun relationship
+      - simple solar system order
+  gravity:
+    nasa_images:
+      - astronaut floating space station
+      - planet orbit Sun
+    custom_diagrams:
+      - gravity arrows toward Earth
+      - orbit as falling around
+  moon-phases:
+    nasa_images:
+      - moon phases
+      - Moon surface
+    custom_diagrams:
+      - high contrast Moon phases cycle
+      - Sun Earth Moon geometry
+  orbits:
+    nasa_images:
+      - planets orbit Sun
+      - solar system orbit diagram
+    custom_diagrams:
+      - elliptical orbit with focus label
+      - circular orbit simplified view
+  stars:
+    nasa_images:
+      - Sun close up
+      - star field
+      - nebula stars
+    custom_diagrams:
+      - star color temperature simplified
+      - star size comparison simplified
+  galaxies-and-deep-space:
+    nasa_images:
+      - Milky Way galaxy
+      - spiral galaxy
+      - Hubble deep field
+    custom_diagrams:
+      - galaxy with Solar System location
+      - stars grouped into galaxy
+data_sources:
+  nasa_images_api:
+    docs: https://images.nasa.gov/docs/images.nasa.gov_api_docs.pdf
+    root: https://images-api.nasa.gov
+    use_for: NASA image, audio, and video metadata.
+  nasa_exoplanet_archive:
+    docs: https://exoplanetarchive.ipac.caltech.edu/docs/program_interfaces.html
+    use_for: Exoplanet tables and future data lessons.
+  nasa_space_place:
+    url: https://spaceplace.nasa.gov
+    use_for: Kid-friendly topic grounding and vocabulary checks.
+

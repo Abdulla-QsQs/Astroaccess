@@ -1,0 +1,46 @@
+slug: orbits
+title: Orbits
+age_group: 8-12
+reading_level: simple
+summary: >
+  A lesson about how objects move around other objects in space.
+  Students learn that planets orbit stars and moons orbit planets.
+learning_goals:
+  - Define an orbit as a path around another object.
+  - Give examples of Earth orbiting the Sun and the Moon orbiting Earth.
+  - Explain that gravity helps create orbits.
+key_words:
+  orbit: The path one object takes around another object.
+  path: The way something moves.
+  planet: A large round object that moves around a star.
+  moon: A natural object that moves around a planet.
+content_blocks:
+  - heading: An orbit is a path
+    body: An orbit is the path one object takes around another object.
+  - heading: Earth orbits the Sun
+    body: Earth moves around the Sun. This path is Earth's orbit.
+  - heading: The Moon orbits Earth
+    body: The Moon moves around Earth. This path is the Moon's orbit.
+  - heading: Gravity helps
+    body: Gravity pulls objects together. This pull helps objects stay in orbit.
+diagrams:
+  - id: orbit_artist_concept_visual
+    type: approved_asset
+    title: NASA orbit-related artist concept
+    asset_id: nasa_exoplanet_orbit_artist_concept
+    accessibility_goal: Provide a source-backed orbit visual while keeping the text simple.
+source_notes:
+  - title: NASA Solar System Exploration
+    url: https://science.nasa.gov/solar-system/
+    license: NASA educational source; use subject to NASA media guidelines.
+    attribution: NASA
+accessibility_notes:
+  - Uses repeated sentence patterns.
+  - Keeps orbit explanation concrete and visual.
+  - Avoids detailed orbital mechanics in v1.
+narration:
+  - An orbit is a path in space.
+  - Earth orbits the Sun.
+  - The Moon orbits Earth.
+  - Gravity helps objects stay near each other.
+  - Orbits help us understand how things move in space.

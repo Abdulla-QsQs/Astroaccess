@@ -1,0 +1,66 @@
+slug: moon-phases
+title: Moon Phases
+age_group: 8-12
+reading_level: simple
+summary: >
+  A short accessible lesson about why the Moon seems to change shape.
+  The Moon does not make its own light. We see sunlight reflected from the Moon.
+learning_goals:
+  - Explain that the Moon reflects sunlight.
+  - Name four common Moon phases.
+  - Describe that the Moon changes appearance as it moves around Earth.
+key_words:
+  Moon: Earth's natural satellite.
+  phase: The shape of the bright part of the Moon that we see.
+  orbit: The path one object takes around another object.
+  reflect: To bounce light from one surface to another place.
+content_blocks:
+  - heading: What we see
+    body: The Moon can look like a circle, a half circle, or a thin curve. The Moon itself is not changing shape.
+    diagram: moon_phases_cycle
+  - heading: Where the light comes from
+    body: The Sun shines on the Moon. The Moon reflects sunlight toward Earth.
+    diagram: moon_phases_cycle
+  - heading: Why the shape seems to change
+    body: The Moon moves around Earth. As it moves, we see different parts of the bright side.
+    diagram: moon_phases_cycle
+  - heading: Four phases to remember
+    body: New Moon is very dark. First Quarter looks half bright. Full Moon looks round. Last Quarter looks half bright again.
+    diagram: moon_phases_cycle
+diagrams:
+  - id: moon_phases_cycle
+    type: approved_asset
+    title: NASA Space Place Moon phases diagram
+    asset_id: nasa_space_place_moon_phases_diagram
+    accessibility_goal: Use a reviewed NASA visual showing Moon positions and the view from Earth.
+  - id: moon_phases_cycle_high_contrast
+    type: generated_svg
+    title: High contrast Moon phases cycle
+    accessibility_goal: Show one concept with large labels and strong contrast as a fallback.
+source_notes:
+  - title: NASA Space Place Moon overview
+    url: https://spaceplace.nasa.gov/moon-phases/en/
+    license: NASA educational source; Moon phases diagram approved in local source manifest.
+    attribution: NASA Space Place
+  - title: NASA Images and Media Usage Guidelines
+    url: https://www.nasa.gov/nasa-brand-center/images-and-media/
+    license: NASA content generally usable for educational or informational purposes in the United States, subject to NASA guidelines.
+    attribution: NASA
+accessibility_notes:
+  - Uses large type and short sentences.
+  - Avoids flashing, animation, and crowded labels.
+  - Uses an approved NASA Space Place diagram, plus a custom high-contrast fallback diagram.
+  - Includes narration pacing cues for read-aloud use.
+narration:
+  - Today we are learning why the Moon seems to change shape.
+  - The Moon is a ball in space.
+  - The Moon does not make its own light.
+  - The Sun shines on the Moon.
+  - The Moon reflects sunlight toward us.
+  - As the Moon moves around Earth, we see different parts of the bright side.
+  - These different views are called Moon phases.
+  - New Moon looks dark.
+  - First Quarter looks half bright.
+  - Full Moon looks round and bright.
+  - Last Quarter looks half bright again.
+  - The Moon is not disappearing. Our view is changing.
