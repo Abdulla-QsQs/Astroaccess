@@ -1,0 +1,47 @@
+name: Deploy interactive preview
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/configure-pages@v6
+      - name: Assemble preview site
+        shell: bash
+        run: |
+          mkdir -p _site/assets
+          cp docs/index.html docs/styles.css docs/preview.js _site/
+          cp astroaccess/data/assets/textures/2k_sun.jpg _site/assets/
+          cp astroaccess/data/assets/textures/2k_mercury.jpg _site/assets/
+          cp astroaccess/data/assets/textures/2k_venus_surface.jpg _site/assets/
+          cp astroaccess/data/assets/textures/2k_earth_daymap.jpg _site/assets/
+          cp astroaccess/data/assets/textures/2k_mars.jpg _site/assets/
+          cp astroaccess/data/assets/textures/2k_jupiter.jpg _site/assets/
+          cp astroaccess/data/assets/textures/2k_saturn.jpg _site/assets/
+          cp astroaccess/data/assets/textures/2k_saturn_ring_alpha.png _site/assets/
+          cp astroaccess/data/assets/textures/2k_uranus.jpg _site/assets/
+          cp astroaccess/data/assets/textures/2k_neptune.jpg _site/assets/
+          touch _site/.nojekyll
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "astroaccess"
-version = "0.1.0"
-description = "Offline-first accessible astronomy lesson packet generator."
+version = "0.2.0"
+description = "Accessible astronomy lesson packets and interactive local 3D space scenes."
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
@@ -13,8 +13,6 @@ dependencies = [
   "PyYAML>=6.0",
   "Pillow>=10.0",
   "reportlab>=5.0",
-  "requests>=2.32",
-  "beautifulsoup4>=4.15",
   "pyttsx3>=2.99",
   "trimesh>=4.12",
   "numpy>=1.26",
@@ -22,18 +20,16 @@ dependencies = [
   "PyOpenGL>=3.1",
   "colorama>=0.4.6",
   "edge-tts>=7.2",
-  "scipy>=1.11",
-]
-
-[project.optional-dependencies]
-exports = [
-  "fpdf2>=2.7",
-  "python-pptx>=0.6.23",
 ]
 
 [project.scripts]
 astro = "astroaccess.cli:main"
 astroaccess = "astroaccess.cli:main"
+
+[project.urls]
+Homepage = "https://abdulla-qsqs.github.io/Astroaccess/"
+Repository = "https://github.com/Abdulla-QsQs/Astroaccess"
+Issues = "https://github.com/Abdulla-QsQs/Astroaccess/issues"
 
 [tool.setuptools.packages.find]
 include = ["astroaccess*"]

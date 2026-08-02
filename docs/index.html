@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Interactive preview of the Sun and all eight planets in AstroAccess.">
+  <title>AstroAccess planet preview</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav class="corner-links" aria-label="Project links">
+    <a href="https://github.com/Abdulla-QsQs/Astroaccess/archive/refs/heads/main.zip">Download</a>
+    <a href="https://github.com/Abdulla-QsQs/Astroaccess#quick-start-on-windows">Setup</a>
+  </nav>
+
+  <main>
+    <section class="viewer-panel" aria-label="Interactive planet viewer">
+      <div class="canvas-wrap" id="canvas-wrap">
+        <canvas id="space-canvas" tabindex="0" aria-label="Interactive 3D preview of the Sun"></canvas>
+        <p class="webgl-error" id="webgl-error" hidden>WebGL is unavailable in this browser.</p>
+      </div>
+      <div class="controls">
+        <label for="object-select">Object</label>
+        <select id="object-select">
+          <option value="sun">Sun</option>
+          <option value="mercury">Mercury</option>
+          <option value="venus">Venus</option>
+          <option value="earth">Earth</option>
+          <option value="mars">Mars</option>
+          <option value="jupiter">Jupiter</option>
+          <option value="saturn">Saturn</option>
+          <option value="uranus">Uranus</option>
+          <option value="neptune">Neptune</option>
+        </select>
+        <button id="reset-view" type="button">Reset view</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="preview.js"></script>
+</body>
+</html>

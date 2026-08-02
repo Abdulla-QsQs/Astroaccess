@@ -1,15 +1,24 @@
 # AstroAccess command guide
 
-Open Command Prompt in the project folder:
+First-time setup from a clean clone or extracted ZIP:
 
 ```cmd
-cd /d C:\Users\DELL\Documents\Astroaccess
+setup
 ```
+
+The setup command creates the local `.venv`, installs AstroAccess, and runs `astro doctor`. After that, every command below works from the project folder without activating Python manually.
 
 ## Main dashboard
 
 ```cmd
 astro
+```
+
+Health and version checks:
+
+```cmd
+astro doctor
+astro --version
 ```
 
 Use the numbered left panel to move through the catalog, open 3D views, build lesson packets, and run visual QA.
