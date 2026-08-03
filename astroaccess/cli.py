@@ -1,12 +1,15 @@
 from __future__ import annotations
 
+import importlib.util
 import os
+import platform
 import sys
 import time
 from pathlib import Path
 
 import click
 
+from . import __version__
 from .assets import collect_lesson_assets
 from .audio import export_spoken_audio
 from .diagrams import generate_diagrams
@@ -15,13 +18,14 @@ from .exporters.narration import export_narration_script
 from .exporters.pdf_export import export_pdf_packet
 from .identity import HIDE_CURSOR, SHOW_CURSOR, banner, clear_screen, dashboard_frame, loading, planet_count, safe_write, show_intro
 from .lesson import list_lessons, load_lesson, load_syllabus
-from .paths import OUTPUTS_DIR
+from .paths import ASSETS_DIR, CATALOG_DIR, LESSONS_DIR, OUTPUTS_DIR, SYLLABUS_PATH
 from .three_d import download_3d_object, export_3d_viewer, load_3d_catalog, local_model_path, model_file_ready_for_opengl
 from .validate import validate_lesson
 
 
 CONTEXT_SETTINGS = {"help_option_names": ["-h", "--help"]}
 NATIVE_3D_FORMATS = {"glb", "stl", "obj", "procedural"}
+LESSON_CHOICE = click.Choice(list(list_lessons()), case_sensitive=False)
 
 
 def _dashboard_enabled() -> bool:
@@ -124,6 +128,7 @@ def _dashboard_lines(page: str, message: str = "") -> list[str]:
             "5. 3D visual QA",
             "6. Help / controls",
             "7. Fullscreen solar system",
+            "8. System check",
             "0. Exit",
         ]
     elif page == "catalog":
@@ -222,6 +227,21 @@ def _dashboard_lines(page: str, message: str = "") -> list[str]:
             back,
             "0. Exit",
         ]
+    elif page == "doctor":
+        data_ready = all(path.exists() for path in (SYLLABUS_PATH, LESSONS_DIR, ASSETS_DIR, CATALOG_DIR / "three_d.yaml"))
+        lines += [
+            click.style("SYSTEM CHECK", fg="cyan", bold=True),
+            f"Version: {__version__}",
+            f"Python: {platform.python_version()}",
+            f"Lesson data: {'OK' if data_ready else 'MISSING'}",
+            f"Outputs: {str(OUTPUTS_DIR)[-22:]}",
+            "",
+            "Full check:",
+            "  astro doctor",
+            "",
+            back,
+            "0. Exit",
+        ]
     if message:
         lines += ["", click.style("STATUS", fg="cyan", bold=True), message[:31]]
     return lines[:35]
@@ -304,6 +324,9 @@ def run_dashboard(initial_page: str = "main") -> None:
                     from .viewer3d import open_local_3d_viewer
 
                     open_local_3d_viewer("solar-system", fullscreen=True)
+                elif key == "8":
+                    previous_pages.append("main")
+                    page = "doctor"
             elif page == "catalog":
                 mapping = {"1": "catalog-lessons", "2": "catalog-categories", "3": "catalog-objects"}
                 if key in mapping:
@@ -390,11 +413,55 @@ def run_dashboard(initial_page: str = "main") -> None:
 
 
 @click.group(context_settings=CONTEXT_SETTINGS, invoke_without_command=True)
+@click.version_option(version=__version__, prog_name="AstroAccess")
 @click.pass_context
 def main(ctx: click.Context) -> None:
     """Generate accessible astronomy lesson packets."""
     if ctx.invoked_subcommand is None:
         run_dashboard("main")
+
+
+@main.command("doctor")
+def doctor() -> None:
+    """Check Python, dependencies, packaged data, and output permissions."""
+    checks: list[tuple[str, bool, str]] = []
+    checks.append(("Python 3.11+", sys.version_info >= (3, 11), platform.python_version()))
+
+    for module_name in ("click", "yaml", "PIL", "reportlab", "numpy", "pygame", "OpenGL", "trimesh"):
+        available = importlib.util.find_spec(module_name) is not None
+        checks.append((f"module {module_name}", available, "available" if available else "missing"))
+
+    data_paths = (
+        ("syllabus", SYLLABUS_PATH),
+        ("lessons", LESSONS_DIR),
+        ("assets", ASSETS_DIR),
+        ("3D catalog", CATALOG_DIR / "three_d.yaml"),
+    )
+    for label, path in data_paths:
+        checks.append((label, path.exists(), str(path)))
+
+    output_ready = False
+    output_detail = str(OUTPUTS_DIR)
+    try:
+        OUTPUTS_DIR.mkdir(parents=True, exist_ok=True)
+        probe = OUTPUTS_DIR / ".astroaccess-write-test"
+        probe.write_text("ok", encoding="utf-8")
+        probe.unlink()
+        output_ready = True
+    except OSError as exc:
+        output_detail = f"{OUTPUTS_DIR} ({exc})"
+    checks.append(("writable outputs", output_ready, output_detail))
+
+    click.secho(f"AstroAccess {__version__} health check", fg="cyan", bold=True)
+    failed = False
+    for label, passed, detail in checks:
+        failed = failed or not passed
+        marker = "OK" if passed else "FAIL"
+        color = "green" if passed else "red"
+        click.secho(f"[{marker}] {label}: {detail}", fg=color)
+    if failed:
+        raise click.ClickException("AstroAccess is not ready. Run setup.bat again.")
+    click.secho("Ready. Run `astro` or `astro catalog`.", fg="green", bold=True)
 
 
 @main.command("banner")
@@ -422,7 +489,7 @@ def simple_catalog() -> None:
 
 
 @main.command("make")
-@click.argument("lesson_slug")
+@click.argument("lesson_slug", type=LESSON_CHOICE)
 @click.option("--all", "make_all", is_flag=True, help="Generate packet, PDF, script, and audio.")
 @click.option("--pdf", is_flag=True, help="Generate PDF packet.")
 @click.option("--html", "html_flag", is_flag=True, help="Generate HTML packet.")
@@ -471,15 +538,18 @@ def simple_make(
     if make_all or audio:
         made.append(export_spoken_audio(item, output_dir=OUTPUTS_DIR, overwrite=overwrite))
     if three_d_choice:
-        from .three_d import resolve_3d_choice
+        try:
+            from .three_d import resolve_3d_choice
 
-        three_d_item = resolve_3d_choice(three_d_choice)
-        viewer_path = export_3d_viewer(three_d_choice, output_dir=OUTPUTS_DIR, overwrite=overwrite)
-        if three_d_item["format"].lower() == "procedural":
-            made.append(viewer_path)
-        else:
-            model_path = download_3d_object(three_d_choice, overwrite=False)
-            made.extend([model_path, viewer_path])
+            three_d_item = resolve_3d_choice(three_d_choice)
+            viewer_path = export_3d_viewer(three_d_choice, output_dir=OUTPUTS_DIR, overwrite=overwrite)
+            if three_d_item["format"].lower() == "procedural":
+                made.append(viewer_path)
+            else:
+                model_path = download_3d_object(three_d_choice, overwrite=False)
+                made.extend([model_path, viewer_path])
+        except (FileNotFoundError, OSError, ValueError) as exc:
+            raise click.ClickException(str(exc)) from exc
         if view:
             from .viewer3d import open_local_3d_viewer
 
@@ -501,12 +571,8 @@ def simple_view(three_d_choice: str, fullscreen: bool) -> None:
         loading(f"opening 3D viewer for {three_d_choice}")
         path = open_local_3d_viewer(three_d_choice, fullscreen=fullscreen)
         click.echo(f"Viewed: {path}")
-    except FileNotFoundError as exc:
-        click.echo(f"[!] {exc}")
-        raise click.Abort()
-    except ValueError as exc:
-        click.echo(f"[!] {exc}")
-        raise click.Abort()
+    except (FileNotFoundError, OSError, ValueError) as exc:
+        raise click.ClickException(str(exc)) from exc
 
 
 @main.group(context_settings=CONTEXT_SETTINGS)
@@ -540,7 +606,7 @@ def lesson_list() -> None:
 
 
 @lesson.command("show")
-@click.argument("slug")
+@click.argument("slug", type=LESSON_CHOICE)
 def lesson_show(slug: str) -> None:
     item = load_lesson(slug)
     click.echo(item.title)
@@ -564,7 +630,7 @@ def validate() -> None:
 
 
 @validate.command("lesson")
-@click.argument("slug")
+@click.argument("slug", type=LESSON_CHOICE)
 def validate_one(slug: str) -> None:
     item = load_lesson(slug)
     issues = validate_lesson(item)
@@ -583,7 +649,7 @@ def generate() -> None:
 
 
 @generate.command("diagrams")
-@click.argument("slug")
+@click.argument("slug", type=LESSON_CHOICE)
 @click.option("--output-dir", type=click.Path(path_type=Path), default=OUTPUTS_DIR)
 @click.option("--overwrite", is_flag=True, help="Overwrite existing generated files.")
 def generate_diagrams_command(slug: str, output_dir: Path, overwrite: bool) -> None:
@@ -594,7 +660,7 @@ def generate_diagrams_command(slug: str, output_dir: Path, overwrite: bool) -> N
 
 
 @generate.command("html")
-@click.argument("slug")
+@click.argument("slug", type=LESSON_CHOICE)
 @click.option("--output-dir", type=click.Path(path_type=Path), default=OUTPUTS_DIR)
 @click.option("--overwrite", is_flag=True, help="Overwrite existing generated files.")
 def generate_html_command(slug: str, output_dir: Path, overwrite: bool) -> None:
@@ -611,7 +677,7 @@ def generate_html_command(slug: str, output_dir: Path, overwrite: bool) -> None:
 
 
 @generate.command("script")
-@click.argument("slug")
+@click.argument("slug", type=LESSON_CHOICE)
 @click.option("--output-dir", type=click.Path(path_type=Path), default=OUTPUTS_DIR)
 @click.option("--overwrite", is_flag=True, help="Overwrite existing generated files.")
 def generate_script_command(slug: str, output_dir: Path, overwrite: bool) -> None:
@@ -621,7 +687,7 @@ def generate_script_command(slug: str, output_dir: Path, overwrite: bool) -> Non
 
 
 @generate.command("audio")
-@click.argument("slug")
+@click.argument("slug", type=LESSON_CHOICE)
 @click.option("--output-dir", type=click.Path(path_type=Path), default=OUTPUTS_DIR)
 @click.option("--overwrite", is_flag=True, help="Overwrite existing generated files.")
 def generate_audio_command(slug: str, output_dir: Path, overwrite: bool) -> None:
@@ -631,7 +697,7 @@ def generate_audio_command(slug: str, output_dir: Path, overwrite: bool) -> None
 
 
 @generate.command("pdf")
-@click.argument("slug")
+@click.argument("slug", type=LESSON_CHOICE)
 @click.option("--output-dir", type=click.Path(path_type=Path), default=OUTPUTS_DIR)
 @click.option("--overwrite", is_flag=True, help="Overwrite existing generated files.")
 def generate_pdf_command(slug: str, output_dir: Path, overwrite: bool) -> None:
@@ -664,7 +730,7 @@ def generate_3d_viewer_command(object_id: str, output_dir: Path, download: bool,
 
 
 @generate.command("all")
-@click.argument("slug")
+@click.argument("slug", type=LESSON_CHOICE)
 @click.option("--output-dir", type=click.Path(path_type=Path), default=OUTPUTS_DIR)
 @click.option("--with-3d", "three_d_object_id", default=None, help="Also generate a 3D viewer for a source-backed catalog object.")
 @click.option("--download-3d", is_flag=True, help="Download the 3D object before generating its viewer.")
@@ -720,7 +786,10 @@ def three_d_list() -> None:
 def three_d_show(object_id: str) -> None:
     from .three_d import resolve_3d_choice
 
-    item = resolve_3d_choice(object_id)
+    try:
+        item = resolve_3d_choice(object_id)
+    except FileNotFoundError as exc:
+        raise click.ClickException(str(exc)) from exc
     click.echo(f"{item['title']}")
     click.echo("=" * len(item["title"]))
     click.echo(f"ID: {item['id']}")
@@ -751,7 +820,10 @@ def three_d_verify(object_id: str) -> None:
     """Show whether a 3D catalog item is built from real local geometry."""
     from .three_d import resolve_3d_choice
 
-    item = resolve_3d_choice(object_id)
+    try:
+        item = resolve_3d_choice(object_id)
+    except FileNotFoundError as exc:
+        raise click.ClickException(str(exc)) from exc
     click.echo(banner(color=True), color=True)
     click.echo(f"[ verify 3D ] {item['title']}")
     click.echo(f"ID: {item['id']}")
@@ -786,8 +858,8 @@ def three_d_download(object_id: str, overwrite: bool) -> None:
     try:
         path = download_3d_object(object_id, overwrite=overwrite)
         click.echo(path)
-    except ValueError as exc:
-        click.echo(f"[i] {exc}")
+    except (FileNotFoundError, OSError, ValueError) as exc:
+        raise click.ClickException(str(exc)) from exc
 
 
 @three_d.command("qa")
@@ -803,9 +875,12 @@ def three_d_qa(objects: tuple[str, ...], output_dir: Path, frames: int, download
     from .viewer3d import capture_3d_snapshot
 
     output_dir.mkdir(parents=True, exist_ok=True)
-    selected = [resolve_3d_choice(choice) for choice in objects] if objects else [
-        item for item in load_3d_catalog() if item["format"].lower() in NATIVE_3D_FORMATS
-    ]
+    try:
+        selected = [resolve_3d_choice(choice) for choice in objects] if objects else [
+            item for item in load_3d_catalog() if item["format"].lower() in NATIVE_3D_FORMATS
+        ]
+    except FileNotFoundError as exc:
+        raise click.ClickException(str(exc)) from exc
     screenshots: list[tuple[str, Path]] = []
     skipped: list[str] = []
     for item in selected:

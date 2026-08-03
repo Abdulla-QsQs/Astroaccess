@@ -1,8 +1,13 @@
 @echo off
-where py >nul 2>nul
-if %ERRORLEVEL%==0 (
-  py -3.11 -m astroaccess.cli %*
-) else (
-  python -m astroaccess.cli %*
+setlocal
+set "ASTRO_ROOT=%~dp0"
+set "ASTRO_PYTHON=%ASTRO_ROOT%.venv\Scripts\python.exe"
+set "ASTROACCESS_OUTPUT_DIR=%ASTRO_ROOT%outputs"
+
+if not exist "%ASTRO_PYTHON%" (
+  call "%ASTRO_ROOT%setup.bat"
+  if errorlevel 1 exit /b 1
 )
+
+"%ASTRO_PYTHON%" -m astroaccess.cli %*
 exit /b %ERRORLEVEL%
