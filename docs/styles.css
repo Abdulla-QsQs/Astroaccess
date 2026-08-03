@@ -52,7 +52,15 @@ main {
   position: relative;
   height: min(70vh, 590px);
   min-height: 360px;
-  background: #f7f7f7;
+  background-color: #02040a;
+  background-image:
+    radial-gradient(circle at 17% 29%, rgba(255, 255, 255, 0.95) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 73% 61%, rgba(192, 214, 255, 0.88) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 44% 83%, rgba(255, 255, 255, 0.74) 0 0.8px, transparent 1.3px),
+    radial-gradient(circle at 88% 17%, rgba(170, 203, 255, 0.82) 0 0.9px, transparent 1.4px),
+    radial-gradient(circle at 50% 48%, #0b1426 0, #050912 42%, #010204 78%);
+  background-size: 149px 137px, 223px 197px, 181px 239px, 307px 263px, auto;
+  box-shadow: inset 0 0 90px rgba(0, 0, 0, 0.72);
 }
 
 #space-canvas {
