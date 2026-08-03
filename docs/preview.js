@@ -6,7 +6,7 @@
   const resetButton = document.getElementById("reset-view");
   const errorMessage = document.getElementById("webgl-error");
   const gl = canvas.getContext("webgl", {
-    alpha: false,
+    alpha: true,
     antialias: true,
     depth: true,
     premultipliedAlpha: false,
@@ -354,7 +354,7 @@
   function render() {
     resize();
     if (!state.dragging && !prefersReducedMotion) state.yaw += 0.0022;
-    gl.clearColor(0.969, 0.969, 0.969, 1.0);
+    gl.clearColor(0.0, 0.0, 0.0, 0.0);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     const matrices = sceneMatrices();
     drawSphere(matrices);
